@@ -20,10 +20,10 @@ import { mockQuota } from "@/lib/mock-data";
 
 const navItems = [
   { label: "Overview", href: "/dashboard", icon: LayoutDashboard },
-  { label: "Trends", href: "/dashboard", icon: TrendingUp },
-  { label: "Audience", href: "/dashboard", icon: Users },
-  { label: "Competitors", href: "/dashboard", icon: Swords },
-  { label: "Reports", href: "/dashboard", icon: FileText },
+  { label: "Trends", href: "/dashboard/trends", icon: TrendingUp },
+  { label: "Audience", href: "/dashboard/audience", icon: Users },
+  { label: "Competitors", href: "/dashboard/competitors", icon: Swords },
+  { label: "Reports", href: "/dashboard/reports", icon: FileText },
 ];
 
 function SidebarContent() {
@@ -52,9 +52,8 @@ function SidebarContent() {
       {/* Nav items */}
       <nav className="mt-2 flex-1 space-y-1 px-3">
         {navItems.map((item) => {
-          const isActive = pathname === item.href && item.label === "Overview"
-            ? pathname === "/dashboard"
-            : pathname.startsWith(item.href) && item.label === "Trends";
+          const isActive = pathname === item.href || 
+            (item.href !== "/dashboard" && pathname.startsWith(item.href));
 
           return (
             <Link

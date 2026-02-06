@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { memo } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -6,11 +7,16 @@ import { TrendingUp, Play, Image as ImageIcon, X } from "lucide-react";
 import { MOMENTUM_CONFIG } from "@/lib/constants";
 import type { Trend } from "@/lib/types";
 
-export function TrendCard({ trend }: { trend: Trend }) {
+interface TrendCardProps {
+  trend: Trend;
+  className?: string;
+}
+
+function TrendCardComponent({ trend, className }: TrendCardProps) {
   const momentum = MOMENTUM_CONFIG[trend.momentum];
 
   return (
-    <Card className="overflow-hidden">
+    <Card className={`overflow-hidden ${className ?? ""}`}>
       {/* Thumbnail placeholder */}
       <div className="relative aspect-video bg-muted">
         <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-gray-700 to-gray-900">
@@ -49,3 +55,5 @@ export function TrendCard({ trend }: { trend: Trend }) {
     </Card>
   );
 }
+
+export const TrendCard = memo(TrendCardComponent);

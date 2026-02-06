@@ -16,9 +16,9 @@ export async function signIn(email: string, password: string) {
     }
 
     return { error: null };
-  } catch {
-    // Supabase not configured – allow mock flow
-    return { error: null };
+  } catch (error) {
+    console.error("Supabase auth error:", error);
+    return { error: "Authentication service unavailable. Please check your configuration." };
   }
 }
 
@@ -42,9 +42,9 @@ export async function signUp(
     }
 
     return { error: null };
-  } catch {
-    // Supabase not configured – allow mock flow
-    return { error: null };
+  } catch (error) {
+    console.error("Supabase auth error:", error);
+    return { error: "Authentication service unavailable. Please check your configuration." };
   }
 }
 
@@ -52,8 +52,8 @@ export async function signOut() {
   try {
     const supabase = await createClient();
     await supabase.auth.signOut();
-  } catch {
-    // Supabase not configured
+  } catch (error) {
+    console.error("Supabase signOut error:", error);
   }
   redirect("/");
 }
